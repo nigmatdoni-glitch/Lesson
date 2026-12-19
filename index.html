@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Dars daftari</title>
+<meta name="claude:search" content="Dars va kundalik rejalar ilovasi. Kalendarda dars jadvali, davomat (keldi/kelmadi), to'lovlar hisobi va kunlik vazifalar ro'yxati. Telefon uchun mo'ljallangan, internetsiz ishlaydi. Ustoz yoki repetitor daftariga o'xshaydi.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Darslar"><meta name="theme-color" content="#0f766e"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#f3f5f1;--sf:#fff;--tx:#18241f;--mu:#6b7a73;--ln:#dde4df;--ac:#0f766e;--ac2:#d1ede9;--ok:#15803d;--no:#b91c1c;--wa:#b45309;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101815;--sf:#18231f;--tx:#e8f0ec;--mu:#8fa39a;--ln:#2a3a34;--ac:#2dd4bf;--ac2:#14403b;--ok:#4ade80;--no:#f87171;--wa:#fbbf24}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;padding:14px 14px 90px}
+h1{font-size:22px;margin:4px 0 12px}h2{font-size:16px;margin:16px 0 8px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:8px;align-items:center}.sp{justify-content:space-between}.mu{color:var(--mu);font-size:13px}
+button,input,select{font:inherit;color:inherit}
+button{border:1px solid var(--ln);background:var(--sf);border-radius:8px;padding:8px 12px;min-height:40px}
+button.p{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:600}
+button.g{border:0;background:none;color:var(--mu);padding:6px 8px}
+input,select{width:100%;padding:10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);min-height:42px}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
+.seg{display:flex;background:var(--ln);border-radius:10px;padding:3px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;min-height:36px}.seg .on{background:var(--sf);font-weight:600}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--sf);border-top:1px solid var(--ln);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;border-radius:0;min-height:54px;background:none;color:var(--mu);font-weight:600}
+nav .on{color:var(--ac);box-shadow:inset 0 3px 0 var(--ac)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.cal b{font-size:12px;color:var(--mu);font-weight:500}
+.d{aspect-ratio:1;border:0;padding:0;border-radius:10px;background:none;position:relative;min-height:0}
+.d.t{border:1px solid var(--ac)}.d.s{background:var(--ac);color:#fff}
+.d i{position:absolute;bottom:4px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--ac)}.d.s i{background:#fff}
+.chips{display:flex;gap:6px}.chips button{flex:1;padding:6px 2px;font-size:14px}
+.chips .p{background:var(--ok);border-color:var(--ok)}.chips .a{background:var(--no);color:#fff;border-color:var(--no)}.chips .e{background:var(--wa);color:#fff;border-color:var(--wa)}
+.days{display:flex;gap:4px}.days label{flex:1;margin:0;text-align:center;border:1px solid var(--ln);border-radius:8px;padding:8px 0;color:var(--tx)}
+.days input{display:none}.days label:has(input:checked){background:var(--ac);color:#fff;border-color:var(--ac)}
+.bar{height:8px;background:var(--ln);border-radius:4px;overflow:hidden}.bar div{height:100%;background:var(--ac)}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.st .card{text-align:center;margin:0}.st b{display:block;font-size:20px}
+.dn{text-decoration:line-through;opacity:.5}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;z-index:9}
+.sheet>div{background:var(--sf);width:100%;max-width:560px;margin:0 auto;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:88vh;overflow:auto}
+.neg{color:var(--no)}.pos{color:var(--ok)}
+.bn{border-left:4px solid var(--wa)}.tg{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--ac2);color:var(--ac);white-space:nowrap}.tg.r{background:none;color:var(--no);border:1px solid var(--no)}.chips{flex-wrap:wrap}.chips button{min-width:30%}
+</style>
+</head>
+<body>
+<main id="m"></main>
+<nav><button id="n0" onclick="tab(0)">Darslar</button><button id="n1" onclick="tab(1)">Rejalar</button><button id="n2" onclick="tab(2)">Zaxira</button></nav>
+<script>
+var MO=["Yanvar","Fevral","Mart","Aprel","May","Iyun","Iyul","Avgust","Sentabr","Oktabr","Noyabr","Dekabr"],WD=["Du","Se","Ch","Pa","Ju","Sh","Ya"];
+var S={lessons:[],subjects:[],att:{},moves:[],pays:[],tasks:[]},T=0,sub=0,cm=new Date(),sel=iso(new Date()),pd=iso(new Date()),CC={};
+function p2(n){return(n<10?"0":"")+n}
+function iso(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
+function pr(s){var a=s.split("-");return new Date(+a[0],a[1]-1,+a[2])}
+function wd(s){return(pr(s).getDay()+6)%7}
+function add(s,n){var d=pr(s);d.setDate(d.getDate()+n);return iso(d)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function money(n){return Math.round(n).toLocaleString("ru-RU")+" so'm"}
+var DB=null;
+function idb(){return new Promise(function(res){try{var r=indexedDB.open("dars",1);r.onupgradeneeded=function(){r.result.createObjectStore("kv")};r.onsuccess=function(){res(r.result)};r.onerror=function(){res(null)}}catch(e){res(null)}})}
+function idbGet(){return new Promise(function(res){if(!DB)return res(null);try{var q=DB.transaction("kv").objectStore("kv").get("state");q.onsuccess=function(){res(q.result||null)};q.onerror=function(){res(null)}}catch(e){res(null)}})}
+function lsGet(){try{var v=localStorage.getItem("dars2");return v?JSON.parse(v):null}catch(e){return null}}
+async function load(){DB=await idb();var a=await idbGet(),b=lsGet(),x=a&&b?((a._t||0)>=(b._t||0)?a:b):(a||b);if(x)S=Object.assign(S,x);
+ try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}}
+function save(){S._t=Date.now();if(!S._c)S._c=S._t;try{if(DB)DB.transaction("kv","readwrite").objectStore("kv").put(S,"state")}catch(e){}try{localStorage.setItem("dars2",JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function label(d){var t=iso(new Date());return d==t?"Bugun":d==add(t,1)?"Ertaga":d==add(t,-1)?"Kecha":pr(d).getDate()+" "+MO[pr(d).getMonth()]}
+function LL(i){return S.lessons.filter(function(l){return l.id==i})[0]}
+function mvOf(lid,d){return S.moves.filter(function(m){return m.lid==lid&&m.from==d})[0]}
+/* dars shu kunda: oddiy jadval yoki boshqa kundan ko'chirilgan */
+function its(l,d){var r=[];
+ if(l.days.indexOf(wd(d))>=0&&d>=l.start)r.push({l:l,d:d,mt:mvOf(l.id,d),time:l.time});
+ S.moves.forEach(function(m){if(m.lid==l.id&&m.to==d)r.push({l:l,d:d,mf:m.from,time:m.time||l.time})});return r}
+function dayItems(d){var r=[];S.lessons.forEach(function(l){its(l,d).forEach(function(i){r.push(i)})});return r.sort(function(a,b){return(a.time||"").localeCompare(b.time||"")})}
+/* davrlar (to'lov muddatlari) hisobi */
+function cyc(l){if(CC[l.id])return CC[l.id];
+ var t=iso(new Date()),N=l.n||12,C=[],D=[],um=[],end=add(t,400);
+ var s0=l.start;S.moves.forEach(function(m){if(m.lid==l.id&&m.to<s0)s0=m.to});for(var d=s0;d<=end;d=add(d,1))its(l,d).forEach(function(it){if(it.mt)return;
+  var s=S.att[l.id+"|"+d],pa=d<=t,c=pa?(s=="p"||(s=="a"&&l.miss)):!(s=="a"&&!l.miss);D.push(d);if(pa&&!s)um.push(d);if(c)C.push({d:d,pj:d>t&&!s})});
+ var cs=[],k,ci=-1;
+ for(k=0;k*N<C.length&&k<60;k++){var it=C.slice(k*N,k*N+N),st=k==0?D[0]:D.filter(function(x){return x>C[k*N-1].d})[0],paid=0;
+  S.pays.forEach(function(p){if(p.lid==l.id&&p.cycle==k)paid+=+p.amt});
+  var c={i:k,st:st,en:it.length==N?it[N-1].d:null,pj:it[it.length-1].pj,done:it.filter(function(x){return!x.pj}).length,paid:paid};cs.push(c);if(ci<0&&c.done<N)ci=k}
+ if(ci<0)ci=Math.max(cs.length-1,0);
+ return CC[l.id]={cs:cs,ci:ci,um:um,C:C,N:N}}
+function lNo(l,d){var c=cyc(l),x=c.C.map(function(y){return y.d}).indexOf(d);return x<0?"":(x%c.N+1)+"/"+c.N}
+function payNo(l,p){var c=cyc(l),N=c.N,n=c.C.slice(p.cycle*N,p.cycle*N+N).filter(function(x){return!x.pj&&x.d<=p.date}).length;return n?n+"-dars kuni":"davr boshlanmasdan oldin"}
+function bn(){var t=iso(new Date()),h="";
+ if(S.lessons.length&&Date.now()-(S.lastBackup||S._c||Date.now())>6048e5)h+='<div class="card bn row sp"><div><b>Zaxira nusxa oling</b><div class="mu">Ma\'lumotlar xavfsiz bo\'lishi uchun</div></div><button class="p" onclick="tab(2)">Saqlash</button></div>';
+ S.lessons.forEach(function(l){var c=cyc(l),cur=c.cs[c.ci];if(!cur||!l.price)return;
+  c.cs.forEach(function(x){if(x.paid>=l.price)return;
+   var now=x.i<=c.ci&&x.st&&x.st<=add(t,3),nx=x.i==c.ci+1&&cur.done>=c.N-2;if(!now&&!nx)return;
+   h+='<div class="card bn row sp"><div><b>'+esc(l.subj)+"</b> · "+(x.i+1)+"-davr<div class=\"mu\">"+(nx?"Keyingi davr ":"")+label(x.st)+" dan boshlanadi · to'lash kerak: "+money(l.price-x.paid)+'</div></div><button class="p" onclick="payForm(\''+l.id+"',"+x.i+')">To\'lov</button></div>'})});return h}
+function tab(n){T=n;draw()}
+function draw(){CC={};$("n0").className=T==0?"on":"";$("n1").className=T==1?"on":"";$("n2").className=T==2?"on":"";$("m").innerHTML=T==0?lessonsV():T==1?plansV():setV();if(T==2)chkP()}
+
+/* ---------- DARSLAR ---------- */
+function lessonsV(){
+ return'<h1>Darslarim</h1>'+bn()+'<div class="seg">'+["Kalendar","Fanlar","To'lovlar"].map(function(x,i){return'<button class="'+(sub==i?"on":"")+'" onclick="sub='+i+';draw()">'+x+"</button>"}).join("")+"</div>"+(sub==0?calV():sub==1?listV():payV())}
+function calV(){
+ var y=cm.getFullYear(),mo=cm.getMonth(),off=(new Date(y,mo,1).getDay()+6)%7,n=new Date(y,mo+1,0).getDate(),t=iso(new Date());
+ var h='<div class="card"><div class="row sp"><button onclick="mv(-1)">‹</button><b>'+MO[mo]+" "+y+'</b><button onclick="mv(1)">›</button></div><div class="cal" style="margin-top:8px">'+WD.map(function(w){return"<b>"+w+"</b>"}).join("");
+ for(var i=0;i<off;i++)h+="<span></span>";
+ for(var d=1;d<=n;d++){var s=y+"-"+p2(mo+1)+"-"+p2(d);h+='<button class="d'+(s==t?" t":"")+(s==sel?" s":"")+'" onclick="sel=\''+s+'\';draw()">'+d+(dayItems(s).length?"<i></i>":"")+"</button>"}
+ h+="</div></div>";
+ var pre=y+"-"+p2(mo+1),k={p:0,a:0,m:0},pay=0;
+ Object.keys(S.att).forEach(function(q){if(q.split("|")[1].indexOf(pre)==0)k[S.att[q]]++});
+ S.pays.forEach(function(p){if(p.date.indexOf(pre)==0)pay+=+p.amt});
+ h+='<div class="st"><div class="card"><b class="pos">'+k.p+'</b><span class="mu">Qatnashdim</span></div><div class="card"><b class="neg">'+k.a+'</b><span class="mu">Qatnashmadim</span></div><div class="card"><b style="color:var(--wa)">'+k.m+'</b><span class="mu">Ko\'chirildi</span></div></div>';
+ h+='<div class="row sp"><h2>'+label(sel)+" · "+WD[wd(sel)]+'</h2><button class="p" onclick="lessonForm()">+ Fan</button></div>';
+ var L=dayItems(sel);
+ if(!L.length)h+='<div class="card mu">Bu kunda dars yo\'q.'+(S.lessons.length?"":" Avval «+ Fan» bilan dars jadvalini kiriting.")+"</div>";
+ L.forEach(function(it){var l=it.l,key=l.id+"|"+sel,v=S.att[key],no=lNo(l,sel);
+  h+='<div class="card"><div class="row sp"><div><b>'+esc(l.subj)+'</b><div class="mu">'+(it.time||"vaqt belgilanmagan")+(it.mf?" · "+label(it.mf)+" dan ko'chirilgan":"")+'</div></div>'+(no?'<span class="tg">'+no+"-dars</span>":"")+'</div><div class="chips" style="margin-top:8px">';
+  if(it.mt)h+='<button class="e" style="flex:1" onclick="setAtt(\''+l.id+"','m')\">Ko'chirildi → "+label(it.mt.to)+" (bekor qilish)</button>";
+  else{h+=[["p","Qatnashdim"],["a","Qatnashmadim"]].map(function(x){return'<button class="'+(v==x[0]?x[0]:"")+'" onclick="setAtt(\''+l.id+"','"+x[0]+'\')">'+x[1]+"</button>"}).join("");
+   h+=it.mf?'<button onclick="moveForm(\''+l.id+'\',1)">Qayta ko\'chirish</button><button onclick="undoMove(\''+l.id+"','"+sel+'\')">Bekor</button>':'<button onclick="setAtt(\''+l.id+"','m')\">Ko'chirish</button>"}
+  h+="</div></div>"});
+ return h}
+function mv(n){cm=new Date(cm.getFullYear(),cm.getMonth()+n,1);draw()}
+function setAtt(lid,v){var k=lid+"|"+sel;
+ if(v=="m"){var m=mvOf(lid,sel);if(m){S.moves=S.moves.filter(function(x){return x!==m});delete S.att[k]}else{moveForm(lid);return}}
+ else if(S.att[k]==v)delete S.att[k];else S.att[k]=v;
+ save();draw()}
+function undoMove(lid,to){var m=S.moves.filter(function(x){return x.lid==lid&&x.to==to})[0];if(!m)return;
+ S.moves=S.moves.filter(function(x){return x!==m});delete S.att[lid+"|"+m.from];delete S.att[lid+"|"+to];save();draw()}
+function moveForm(lid,re){
+ $("m").insertAdjacentHTML("beforeend",'<div class="sheet" id="sh"><div><h2>Dars boshqa kunga ko\'chirildi</h2><div class="mu">'+esc(LL(lid).subj)+" · "+label(sel)+'</div><label>Yangi sana</label><input id="mdt" type="date" value="'+add(sel,1)+'"><label>Yangi vaqt (o\'zgarmasa bo\'sh qoldiring)</label><input id="mtm" type="time"><div class="row" style="margin-top:14px"><button style="flex:1" onclick="$(\'sh\').remove()">Bekor</button><button class="p" style="flex:2" onclick="saveMove(\''+lid+"'"+(re?",1":"")+")\">Saqlash</button></div></div></div>")}
+function saveMove(lid,re){var to=$("mdt").value,l=LL(lid),m=re?S.moves.filter(function(x){return x.lid==lid&&x.to==sel})[0]:null;
+ if(!to||to==sel){alert("Boshqa sanani tanlang");return}
+ if(m&&to==m.from){S.moves=S.moves.filter(function(x){return x!==m});delete S.att[lid+"|"+m.from];delete S.att[lid+"|"+sel]}
+ else{if(its(l,to).some(function(x){return!x.mt})){alert("Bu sanada shu fandan dars bor. Boshqa sanani tanlang");return}
+  if(m){delete S.att[lid+"|"+sel];m.to=to;m.time=$("mtm").value}
+  else{S.moves.push({id:id(),lid:lid,from:sel,to:to,time:$("mtm").value});S.att[lid+"|"+sel]="m"}}
+ save();$("sh").remove();draw()}
+function listV(){
+ var h='<button class="p" style="width:100%;margin-bottom:10px" onclick="lessonForm()">+ Yangi fan</button>';
+ if(!S.lessons.length)h+='<div class="card mu">Hali fan qo\'shilmagan.</div>';
+ S.lessons.forEach(function(l){var c=cyc(l),x=c.cs[c.ci],pc=x?Math.round(x.done/c.N*100):0;
+  h+='<div class="card"><div class="row sp"><div><b>'+esc(l.subj)+'</b><div class="mu">'+l.days.map(function(i){return WD[i]}).join(", ")+(l.time?" · "+l.time:"")+'</div></div><div><button class="g" onclick="lessonForm(\''+l.id+'\')">Tahrir</button><button class="g neg" onclick="delL(\''+l.id+'\')">O\'chirish</button></div></div>';
+  if(x){h+='<div class="row sp" style="margin:10px 0 4px"><span>'+(x.i+1)+"-davr: "+x.done+" / "+c.N+' dars</span><span class="mu">'+pc+'%</span></div><div class="bar"><div style="width:'+pc+'%"></div></div>'+
+   '<div class="mu" style="margin-top:6px">Boshlanishi: '+label(x.st)+" · Tugashi: "+(x.en?label(x.en)+(x.pj?" (taxminan)":""):"—")+'</div><div class="mu">Davr to\'lovi: '+money(l.price||0)+(x.paid>=l.price&&l.price?' <span class="tg">to\'langan</span>':x.paid?" (to'langan: "+money(x.paid)+")":' <span class="tg r">to\'lanmagan</span>')+"</div>"}
+  if(c.um.length)h+='<button style="margin-top:8px;width:100%" onclick="sel=\''+c.um[0]+"';cm=pr(sel);sub=0;draw()\">Belgilanmagan darslar: "+c.um.length+" ta — belgilash</button>";
+  h+="</div>"});return h}
+function lessonForm(i){
+ var l=LL(i)||{subj:"",time:"",price:"",days:[],start:sel,n:12,miss:1},un=S.subjects.filter(function(s){return!S.lessons.some(function(x){return x.subj==s})}),pick=!i&&un.length;
+ $("m").insertAdjacentHTML("beforeend",'<div class="sheet" id="sh"><div><h2>'+(i?"Fanni tahrirlash":"Yangi fan")+"</h2><label>Fan</label>"+
+ (pick?'<select id="fsel" onchange="$(\'fs\').style.display=this.value==\'__n\'?\'\':\'none\'">'+un.map(function(s){return"<option>"+esc(s)+"</option>"}).join("")+'<option value="__n">＋ Yangi fan qo\'shish</option></select><input id="fs" placeholder="Fan nomi" style="display:none;margin-top:6px">':'<input id="fs" value="'+esc(l.subj)+'" placeholder="Masalan: Ingliz tili">')+
+ '<label>Dars vaqti</label><input id="ft" type="time" value="'+l.time+'"><label>Hafta kunlari</label><div class="days">'+WD.map(function(w,k){return'<label><input type="checkbox" class="dk" value="'+k+'"'+(l.days.indexOf(k)>=0?" checked":"")+">"+w+"</label>"}).join("")+
+ '</div><label>Birinchi dars / davr boshlanadigan sana</label><input id="fd" type="date" value="'+l.start+'"><label>Bir davrda nechta dars (masalan 12)</label><input id="fn" type="number" inputmode="numeric" value="'+l.n+'"><label>Bir davr uchun to\'lov (so\'m)</label><input id="fp" type="number" inputmode="numeric" value="'+l.price+'"><label>Qatnashmagan dars davr hisobiga kiradimi?</label><select id="fm"><option value="1"'+(l.miss?" selected":"")+'>Ha, kiradi</option><option value="0"'+(l.miss?"":" selected")+'>Yo\'q, kirmaydi</option></select><div class="mu" style="margin-top:8px">Belgilangan miqdordagi dars o\'tgach, yangi davr avtomatik boshlanadi va to\'lov eslatiladi. Ko\'chirilgan dars hisoblanmaydi.</div><div class="row" style="margin-top:14px"><button style="flex:1" onclick="$(\'sh\').remove()">Bekor</button><button class="p" style="flex:2" onclick="saveL(\''+(i||"")+"')\">Saqlash</button></div></div></div>")}
+function saveL(i){
+ var s=$("fsel")&&$("fsel").value!="__n"?$("fsel").value:$("fs").value.trim(),days=[].slice.call(document.querySelectorAll(".dk:checked")).map(function(x){return+x.value}),n=+$("fn").value;
+ if(!s){$("fs").style.display="";$("fs").focus();return}
+ if(S.lessons.some(function(x){return x.id!=i&&x.subj.toLowerCase()==s.toLowerCase()})){alert("Bu fan allaqachon qo'shilgan. Uni «Fanlar» bo'limida tahrirlang.");return}
+ if(!days.length){alert("Kamida bitta hafta kunini tanlang");return}
+ if(!n||n<1){alert("Davrdagi darslar sonini kiriting");return}
+ var l=LL(i);if(!l){l={id:id()};S.lessons.push(l)}
+ l.subj=s;l.time=$("ft").value;l.days=days;l.start=$("fd").value||iso(new Date());l.n=n;l.price=+$("fp").value||0;l.miss=+$("fm").value;
+ if(S.subjects.indexOf(s)<0)S.subjects.push(s);save();$("sh").remove();draw()}
+function delL(i){if(!confirm("Fan, uning davomati va to'lovlari o'chiriladi. Davom etasizmi?"))return;
+ S.lessons=S.lessons.filter(function(x){return x.id!=i});S.pays=S.pays.filter(function(p){return p.lid!=i});S.moves=S.moves.filter(function(m){return m.lid!=i});
+ Object.keys(S.att).forEach(function(k){if(k.indexOf(i+"|")==0)delete S.att[k]});save();draw()}
+function payV(){
+ if(!S.lessons.length)return'<div class="card mu">Avval fan qo\'shing.</div>';
+ var h="",tp=0;
+ S.lessons.forEach(function(l){var c=cyc(l),N=c.N;
+  h+='<div class="card"><div class="row sp"><b>'+esc(l.subj)+'</b><button class="p" onclick="payForm(\''+l.id+'\')">+ To\'lov</button></div>';
+  c.cs.slice(Math.max(0,c.ci-2),c.ci+2).forEach(function(x){var st=x.paid>=l.price&&l.price?'<span class="tg">to\'langan</span>':x.paid?'<span class="tg r">qisman</span>':'<span class="tg r">to\'lanmagan</span>';
+   h+='<div class="row sp" style="margin-top:8px"><span>'+(x.i+1)+"-davr · "+label(x.st)+(x.i==c.ci?" (hozirgi)":"")+'<div class="mu">'+x.done+"/"+N+" dars · "+money(x.paid)+" / "+money(l.price)+"</div></span>"+st+"</div>"});
+  var ps=S.pays.filter(function(p){return p.lid==l.id}).sort(function(a,b){return b.date.localeCompare(a.date)});
+  if(ps.length)h+='<h2 style="font-size:14px">To\'lovlar tarixi</h2>';
+  ps.forEach(function(p){tp+=+p.amt;h+='<div class="row sp" style="margin-top:4px"><span class="mu">'+label(p.date)+" · "+(p.cycle+1)+"-davr · "+payNo(l,p)+"</span><span>"+money(p.amt)+'<button class="g neg" onclick="delP(\''+p.id+'\')">✕</button></span></div>'});
+  h+="</div>"});
+ return'<div class="card row sp"><b>Jami to\'langan</b><b>'+money(tp)+"</b></div>"+h}
+function payForm(lid,ci){var l=LL(lid),c=cyc(l);
+ if(ci==null){ci=c.ci;for(var k=0;k<=c.ci+1;k++)if(c.cs[k]&&c.cs[k].paid<l.price){ci=k;break}}
+ var x=c.cs[ci]||{paid:0};
+ $("m").insertAdjacentHTML("beforeend",'<div class="sheet" id="sh"><div><h2>To\'lov: '+esc(l.subj)+'</h2><label>Qaysi davr uchun</label><select id="pc">'+c.cs.slice(Math.max(0,c.ci-3),c.ci+2).map(function(y){return'<option value="'+y.i+'"'+(y.i==ci?" selected":"")+">"+(y.i+1)+"-davr ("+label(y.st)+")</option>"}).join("")+'</select><label>Summa (so\'m)</label><input id="pa" type="number" inputmode="numeric" value="'+Math.max(0,l.price-x.paid)+'"><label>To\'lagan sana</label><input id="pdt" type="date" value="'+iso(new Date())+'"><div class="row" style="margin-top:14px"><button style="flex:1" onclick="$(\'sh\').remove()">Bekor</button><button class="p" style="flex:2" onclick="saveP(\''+lid+"')\">Saqlash</button></div></div></div>")}
+function saveP(l){var a=+$("pa").value;if(!a){$("pa").focus();return}S.pays.push({id:id(),lid:l,cycle:+$("pc").value,amt:a,date:$("pdt").value||iso(new Date())});save();$("sh").remove();draw()}
+function delP(i){if(confirm("To'lov o'chirilsinmi?")){S.pays=S.pays.filter(function(p){return p.id!=i});save();draw()}}
+
+/* ---------- REJALAR ---------- */
+function plansV(){
+ var L=S.tasks.filter(function(t){return t.date==pd}).sort(function(a,b){return(a.done-b.done)||(a.time||"99").localeCompare(b.time||"99")||b.pri-a.pri});
+ var dn=L.filter(function(t){return t.done}).length,pc=L.length?Math.round(dn/L.length*100):0,DI=dayItems(pd);
+ var h='<h1>Rejalar</h1>'+bn()+'<div class="card"><div class="row sp"><button onclick="pd=add(pd,-1);draw()">‹</button><div style="text-align:center"><b>'+label(pd)+'</b><div class="mu">'+WD[wd(pd)]+", "+pd+'</div></div><button onclick="pd=add(pd,1);draw()">›</button></div>'+
+ '<div class="row" style="margin-top:8px"><button style="flex:1" onclick="pd=iso(new Date());draw()">Bugun</button><button style="flex:1" onclick="pd=add(iso(new Date()),1);draw()">Ertaga</button></div></div>';
+ if(DI.length)h+='<div class="card"><b>Shu kungi darslar</b>'+DI.map(function(it){var v=S.att[it.l.id+"|"+pd];return'<div class="row sp mu" style="margin-top:4px"><span>'+(it.time||"—")+" · "+esc(it.l.subj)+"</span><span>"+(it.mt?"ko'chirildi":v=="p"?"qatnashdim":v=="a"?"qatnashmadim":it.mf?"ko'chirilgan":"")+"</span></div>"}).join("")+"</div>";
+ h+='<div class="card"><input id="tt" placeholder="Nima qilish kerak?" onkeydown="if(event.key==\'Enter\')addT()"><div class="row" style="margin-top:8px"><input id="tm" type="time"><select id="tr"><option value="1">Oddiy</option><option value="2">Muhim</option><option value="0">Past</option></select><button class="p" onclick="addT()">Qo\'shish</button></div></div>';
+ if(L.length)h+='<div class="row sp mu" style="margin-bottom:4px"><span>Bajarildi: '+dn+" / "+L.length+"</span><span>"+pc+'%</span></div><div class="bar" style="margin-bottom:12px"><div style="width:'+pc+'%"></div></div>';
+ else h+='<div class="card mu">Bu kunga reja yo\'q. Yuqoridan qo\'shing.</div>';
+ L.forEach(function(t){h+='<div class="card row"><input type="checkbox" style="width:24px;min-height:24px" '+(t.done?"checked":"")+' onchange="togT(\''+t.id+'\')"><div style="flex:1" class="'+(t.done?"dn":"")+'"><div>'+(t.pri==2?"❗ ":"")+esc(t.text)+"</div>"+(t.time?'<div class="mu">'+t.time+"</div>":"")+"</div>"+(t.done?"":'<button class="g" onclick="movT(\''+t.id+'\')">Ertaga</button>')+'<button class="g neg" onclick="delT(\''+t.id+'\')">✕</button></div>'});
+ return h}
+function addT(){var x=$("tt").value.trim();if(!x){$("tt").focus();return}S.tasks.push({id:id(),date:pd,text:x,time:$("tm").value,pri:+$("tr").value,done:0});save();draw()}
+function tk(i){return S.tasks.filter(function(t){return t.id==i})[0]}
+function togT(i){var t=tk(i);t.done=t.done?0:1;save();draw()}
+function movT(i){tk(i).date=add(tk(i).date,1);save();draw()}
+function delT(i){S.tasks=S.tasks.filter(function(t){return t.id!=i});save();draw()}
+function setV(){var d=S.lastBackup?new Date(S.lastBackup).toLocaleDateString("ru-RU"):"hali olinmagan";
+ return'<h1>Zaxira</h1><div class="card"><b>Ma\'lumotlar saqlanishi</b><div class="mu" style="margin:6px 0">Hamma narsa shu telefonning ichida saqlanadi, internet kerak emas. Doimiy saqlash: <b id="ps">…</b></div><div class="mu">Hozir: '+S.lessons.length+" ta fan, "+S.pays.length+" ta to'lov, "+S.tasks.length+' ta reja.</div></div><div class="card"><b>Zaxira nusxa</b><div class="mu" style="margin:6px 0">Oxirgi nusxa: '+d+'. Faylni Telegram, Fayllar yoki Google Drive\'ga saqlab qo\'ysangiz, telefon almashganda ham tiklay olasiz.</div><button class="p" style="width:100%" onclick="expo()">Zaxira nusxani saqlash</button><button style="width:100%;margin-top:8px" onclick="$(\'imp\').click()">Zaxiradan tiklash</button><input id="imp" type="file" accept=".json,application/json" style="display:none" onchange="impo(this)"></div>'}
+function chkP(){var e=$("ps"),s=navigator.storage;if(!e)return;if(!s||!s.persisted){e.textContent="qo'llab-quvvatlanmaydi";return}
+ s.persisted().then(function(p){e.textContent=p?"yoqilgan ✓":"yoqilmagan";if(!p&&s.persist)s.persist().then(function(g){if(g&&$("ps"))$("ps").textContent="yoqilgan ✓"})})}
+function expo(){var n="dars-zaxira-"+iso(new Date())+".json",b=new Blob([JSON.stringify(S)],{type:"application/json"}),f=null;
+ function ok(){S.lastBackup=Date.now();save();draw()}
+ try{f=new File([b],n,{type:"application/json"})}catch(e){}
+ if(f&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:n}).then(ok).catch(function(){});
+ else{var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();ok()}}
+function impo(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();
+ r.onload=function(){try{var x=JSON.parse(r.result);if(!x||!Array.isArray(x.lessons))throw 0;
+  if(!confirm("Hozirgi ma'lumotlar zaxiradagi bilan almashtiriladi. Davom etasizmi?"))return;
+  S=Object.assign({lessons:[],subjects:[],att:{},moves:[],pays:[],tasks:[]},x);save();draw();alert("Ma'lumotlar tiklandi")}catch(e){alert("Fayl noto'g'ri")}};
+ r.readAsText(f);inp.value=""}
+load().then(draw,draw);
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+</script>
+</body>
+</html>
